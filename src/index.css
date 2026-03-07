@@ -1,0 +1,335 @@
+@import "tailwindcss";
+
+:root {
+  font-family: "Poppins", Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+  color: #0f172a;
+  background-color: #f8fafc;
+  --brand-primary: #0f5e9c;
+  --brand-primary-dark: #0b4f84;
+  --brand-soft: #e7f2fb;
+  --brand-soft-border: #bfd8ee;
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+a {
+  text-decoration: inherit;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background: #f8fafc;
+  color: #0f172a;
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.brand-bg {
+  background-color: var(--brand-primary);
+}
+
+.brand-bg:hover {
+  background-color: var(--brand-primary-dark);
+}
+
+.brand-soft-bg {
+  background-color: var(--brand-soft);
+}
+
+.brand-text {
+  color: var(--brand-primary);
+}
+
+.brand-border {
+  border-color: var(--brand-soft-border);
+}
+
+.hover-brand-text:hover {
+  color: var(--brand-primary);
+}
+
+.hover-brand-soft-bg:hover {
+  background-color: var(--brand-soft);
+}
+
+.dark body {
+  background: #0b1220;
+  color: #e2e8f0;
+}
+
+.dark .bg-white {
+  background-color: #0f172a !important;
+}
+
+.dark .bg-gray-100,
+.dark .bg-slate-50,
+.dark .bg-slate-100 {
+  background-color: #0b1220 !important;
+}
+
+.dark .text-gray-900,
+.dark .text-slate-900 {
+  color: #f8fafc !important;
+}
+
+.dark .text-gray-700,
+.dark .text-gray-600,
+.dark .text-gray-500,
+.dark .text-slate-700,
+.dark .text-slate-600,
+.dark .text-slate-500 {
+  color: #cbd5e1 !important;
+}
+
+.dark .border-slate-100,
+.dark .border-slate-200,
+.dark .border-gray-200,
+.dark .border-gray-800,
+.dark .border-indigo-100,
+.dark .border-indigo-200 {
+  border-color: #334155 !important;
+}
+
+.dark input,
+.dark textarea,
+.dark select {
+  background-color: #0f172a !important;
+  color: #e2e8f0 !important;
+  border-color: #334155 !important;
+}
+
+@keyframes floatSlow {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
+@keyframes floatSlower {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-16px);
+  }
+}
+
+@keyframes revealUp {
+  from {
+    opacity: 0;
+    transform: translateY(18px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.float-slow {
+  animation: floatSlow 9s ease-in-out infinite;
+}
+
+.float-slower {
+  animation: floatSlower 12s ease-in-out infinite;
+}
+
+.reveal-up {
+  animation: revealUp 0.8s ease forwards;
+}
+
+@keyframes pulseSoft {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgba(99, 102, 241, 0.28);
+  }
+  50% {
+    box-shadow: 0 0 0 12px rgba(99, 102, 241, 0.06);
+  }
+}
+
+@keyframes imageFloat {
+  0%,
+  100% {
+    transform: translateY(0) scale(1);
+  }
+  50% {
+    transform: translateY(-6px) scale(1.01);
+  }
+}
+
+.pulse-soft {
+  animation: pulseSoft 2.5s ease-in-out infinite;
+}
+
+.image-float {
+  animation: imageFloat 7s ease-in-out infinite;
+}
+
+.tilt-card {
+  transform: perspective(800px) rotateX(0deg);
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.tilt-card:hover {
+  transform: perspective(800px) rotateX(2deg) translateY(-4px);
+  box-shadow: 0 24px 40px rgba(15, 23, 42, 0.12);
+}
+
+@keyframes orbitSlow {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(20px, -18px, 0) scale(1.07);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes orbitReverse {
+  0% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, 22px, 0) scale(0.95);
+  }
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.internship-orbit-slow {
+  animation: orbitSlow 14s ease-in-out infinite;
+}
+
+.internship-orbit-reverse {
+  animation: orbitReverse 16s ease-in-out infinite;
+}
+
+.internship-grid-overlay {
+  background-image:
+    linear-gradient(rgba(148, 163, 184, 0.15) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148, 163, 184, 0.12) 1px, transparent 1px);
+  background-size: 44px 44px;
+}
+
+@keyframes panelShimmer {
+  0% {
+    transform: translateX(-120%) skewX(-20deg);
+  }
+  100% {
+    transform: translateX(240%) skewX(-20deg);
+  }
+}
+
+@keyframes cardPulse {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+@keyframes gradientShift {
+  0% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+  100% {
+    background-position: 0% 50%;
+  }
+}
+
+.internship-panel {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid rgba(148, 163, 184, 0.35);
+  background: linear-gradient(145deg, rgba(15, 23, 42, 0.78), rgba(30, 41, 59, 0.68));
+  backdrop-filter: blur(14px);
+  box-shadow: 0 24px 45px rgba(2, 6, 23, 0.38);
+}
+
+.internship-panel::after {
+  content: "";
+  position: absolute;
+  top: -20%;
+  left: -35%;
+  height: 140%;
+  width: 40%;
+  pointer-events: none;
+  background: linear-gradient(120deg, transparent, rgba(56, 189, 248, 0.2), transparent);
+  animation: panelShimmer 9s linear infinite;
+}
+
+.internship-panel > * {
+  position: relative;
+  z-index: 1;
+}
+
+.internship-card-pop {
+  transition: transform 0.35s ease, border-color 0.35s ease, box-shadow 0.35s ease;
+}
+
+.internship-card-pop:hover {
+  transform: translateY(-4px);
+  border-color: rgba(125, 211, 252, 0.55);
+  box-shadow: 0 16px 24px rgba(2, 6, 23, 0.35);
+  animation: cardPulse 1.2s ease-in-out infinite;
+}
+
+.internship-input {
+  border-radius: 0.75rem;
+  border: 1px solid rgba(148, 163, 184, 0.45);
+  background: rgba(15, 23, 42, 0.58);
+  color: #e2e8f0;
+  padding: 0.75rem 1rem;
+  font-size: 0.875rem;
+  outline: none;
+  transition: border-color 0.25s ease, box-shadow 0.25s ease, background-color 0.25s ease, transform 0.25s ease;
+}
+
+.internship-input::placeholder {
+  color: rgba(203, 213, 225, 0.75);
+}
+
+.internship-input:focus {
+  border-color: rgba(103, 232, 249, 0.95);
+  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.25);
+  background: rgba(15, 23, 42, 0.82);
+  transform: translateY(-1px);
+}
+
+.internship-btn {
+  border: 1px solid rgba(186, 230, 253, 0.4);
+  background: linear-gradient(90deg, #0e7490, #2563eb, #4338ca);
+  background-size: 180% 180%;
+  animation: gradientShift 5s ease infinite;
+}
+
+
